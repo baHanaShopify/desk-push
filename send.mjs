@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import webpush from 'web-push';
 
-webpush.setVapidDetails('mailto:noreply@shopify-desk.app', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
+webpush.setVapidDetails('mailto:noreply@shopify-desk.app', process.env.VAPID_PUBLIC || 'BGxwC_sY7d_T3xn5Afmx9G0w9lsq_cBO2-saDGCSC9i4HEaNbzNTmJbf2d676zpvCTnBPJh9gGKEUDc6IP3zxoA', process.env.VAPID_PRIVATE);
 const LEAD = 12 * 60e3;               // будим чуть раньше: cron GitHub может запаздывать
 const now = Date.now();
 let state = {}; try { state = JSON.parse(fs.readFileSync('state.json', 'utf8')); } catch (e) {}
